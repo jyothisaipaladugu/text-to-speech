@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vocalis | AI Text to Speech</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Vocalis<span>.</span></div>
+    <div class="nav-tag">AI VOICE STUDIO</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">YOUR PERSONAL AI VOICE STUDIO</span>
+
+        <h1>Turn your words into <span>voice.</span></h1>
+
+        <p>
+            Transform your text into natural-sounding speech
+            with intelligent AI voices.
+        </p>
+    </section>
+
+    <section class="workspace">
+
+        <div class="section-heading">
+            <h2>Create your speech</h2>
+            <span class="live-status">● READY TO SPEAK</span>
+        </div>
+
+        <label for="textInput">Enter your text</label>
+
+        <textarea
+            id="textInput"
+            maxlength="5000"
+            placeholder="Type or paste your text here..."
+        ></textarea>
+
+        <div class="text-info">
+            <span id="charCount">0 / 5000 characters</span>
+            <button id="clearBtn" type="button">Clear text</button>
+        </div>
+
+        <div class="settings">
+
+            <div class="setting">
+                <label for="voiceSelect">AI Voice</label>
+
+                <select id="voiceSelect">
+                    {% for value, label in voices.items() %}
+                    <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="setting">
+                <label for="speedRange">
+                    Speech speed:
+                    <span id="speedValue">Normal</span>
+                </label>
+
+                <input
+                    type="range"
+                    id="speedRange"
+                    min="-30"
+                    max="30"
+                    value="0"
+                >
+
+                <div class="range-labels">
+                    <span>Slow</span>
+                    <span>Fast</span>
+                </div>
+            </div>
+
+        </div>
+
+        <button id="generateBtn" class="generate-btn">
+            <span id="buttonText">Generate Speech →</span>
+        </button>
+
+        <p id="statusMessage" class="status-message"></p>
+
+        <section id="audioSection" class="audio-section hidden">
+
+            <h3>Your generated audio</h3>
+
+            <audio id="audioPlayer" controls></audio>
+
+            <a id="downloadBtn" class="download-btn" href="#">
+                Download MP3 ↓
+            </a>
+
+        </section>
+
+    </section>
+
+    <section class="history-section">
+
+        <div class="history-heading">
+            <h2>Recent conversions</h2>
+            <button id="refreshHistory">Refresh ↻</button>
+        </div>
+
+        <div id="historyList">
+            <p class="empty-message">Loading your history...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Vocalis. Your words, brought to life.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
